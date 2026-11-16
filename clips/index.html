@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clips | Vocarra</title>
+<meta name="description" content="Vertical clips from your podcast episodes, picked by hand, captioned and ready to post. Month to month, unlimited revisions. The first clip is free.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Vocarra clips">
+<meta property="og:description" content="Vertical clips from your episodes, picked by hand, captioned and ready to post. The first clip is free.">
+<meta property="og:image" content="https://vocarra.co/assets/og.png">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+  :root { --black:#000; --bone:#eee8db; --quiet:#96928a; --faint:#4a4741; --line:#232220;
+           --font:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; min-height:100svh; background:var(--black); color:var(--bone);
+          font-family:var(--font); font-weight:300; -webkit-font-smoothing:antialiased;
+          padding:0 20px; }
+  a { color:inherit; }
+  main { max-width:1040px; margin:0 auto; padding-block:48px 72px; display:flex; flex-direction:column; gap:72px; }
+  header.top { display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+  header.top a { text-decoration:none; }
+  .word { font-size:13px; letter-spacing:.18em; text-transform:uppercase; }
+  .mail { font-size:13px; color:var(--quiet); }
+  .hero { display:flex; flex-direction:column; gap:18px; max-width:62ch; }
+  h1 { margin:0; font-size:clamp(26px,4.2vw,40px); font-weight:300; line-height:1.15; letter-spacing:-.01em; }
+  .lede { margin:0; font-size:17px; line-height:1.6; color:var(--quiet); }
+  .cta { display:inline-block; margin-top:6px; padding:12px 18px; border:1px solid var(--bone);
+          font-size:14px; text-decoration:none; letter-spacing:.02em; width:max-content; }
+  .cta:hover { background:var(--bone); color:var(--black); }
+  h2 { margin:0 0 20px; font-size:13px; font-weight:400; letter-spacing:.18em; text-transform:uppercase; color:var(--quiet); }
+  .clips { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; }
+  .clip { display:flex; flex-direction:column; gap:10px; }
+  video { display:block; width:100%; max-width:360px; aspect-ratio:9/16; background:#000; border:1px solid var(--faint); }
+  .clip p { margin:0; font-size:14px; color:var(--quiet); }
+  .clip p span { display:block; font-size:12px; color:var(--faint); margin-top:2px; }
+  ol.steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; counter-reset:step; }
+  ol.steps li { border-top:1px solid var(--line); padding-top:16px; font-size:15px; line-height:1.55; color:var(--quiet); }
+  ol.steps li::before { counter-increment:step; content:counter(step); display:block; font-size:12px; color:var(--faint); margin-bottom:8px; }
+  ol.steps li strong { display:block; font-weight:400; color:var(--bone); margin-bottom:6px; }
+  .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .plan { border:1px solid var(--line); padding:20px 18px 22px; display:flex; flex-direction:column; gap:6px; }
+  .plan.rec { border-color:var(--bone); }
+  .flag { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--quiet); min-height:14px; }
+  .plan h3 { margin:0; font-size:18px; font-weight:400; }
+  .plan .n { font-size:14px; color:var(--quiet); }
+  .plan .price { font-size:24px; margin-top:10px; }
+  .plan .price span { font-size:13px; color:var(--quiet); }
+  .included { margin:18px 0 0; font-size:14px; color:var(--quiet); line-height:1.6; max-width:62ch; }
+  .ask { border:1px solid var(--line); padding:28px 24px; display:flex; flex-direction:column; gap:14px; max-width:62ch; }
+  .ask p { margin:0; font-size:16px; line-height:1.6; }
+  .ask p.q { color:var(--quiet); font-size:14px; }
+  footer { display:flex; flex-wrap:wrap; gap:18px; font-size:12px; color:var(--faint); }
+  footer a { text-decoration:none; }
+  @media (max-width:520px) { main { gap:56px; padding-block:32px 56px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+  <a class="word" href="/">Vocarra</a>
+  <a class="mail" href="mailto:hello@vocarra.co">hello@vocarra.co</a>
+</header>
+
+<section class="hero">
+  <h1>Vertical clips from your episodes, picked by hand.</h1>
+  <p class="lede">You send the episode. We find the moments worth posting, cut them vertical, add captions, and send them back ready to upload. Month to month, unlimited revisions.</p>
+  <a class="cta" href="#ask">Get a free clip</a>
+</section>
+
+<section>
+  <h2>Recent work</h2>
+  <div class="clips">
+    <div class="clip">
+      <video controls playsinline preload="metadata" poster="/c/12a9f07f5c/poster.jpg">
+        <source src="/c/12a9f07f5c/clip.mp4" type="video/mp4">
+      </video>
+      <p>That Peter Crouch Podcast<span>Wayne and Coleen Rooney</span></p>
+    </div>
+    <div class="clip">
+      <video controls playsinline preload="metadata" poster="/c/383e4b07b6/poster.jpg">
+        <source src="/c/383e4b07b6/clip.mp4" type="video/mp4">
+      </video>
+      <p>Kurt Warner x QBConfidential<span>quarterback film room</span></p>
+    </div>
+    <div class="clip">
+      <video controls playsinline preload="metadata" poster="/c/90954bb5d9/poster.jpg">
+        <source src="/c/90954bb5d9/clip.mp4" type="video/mp4">
+      </video>
+      <p>Wolf &amp; Owl<span>Romesh Ranganathan and Tom Davis</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Send an episode link.</strong>Reply to the email you got, or write to hello@vocarra.co with a link to a recent episode.</li>
+    <li><strong>We pick and cut.</strong>A person watches the whole episode, picks the moments that stand on their own, and cuts them vertical with captions. The first one is free.</li>
+    <li><strong>You post.</strong>If anything is off, say so and we change it.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Plans</h2>
+  <div class="plans">
+    <div class="plan">
+      <p class="flag"></p>
+      <h3>Starter</h3>
+      <p class="n">4 clips a month</p>
+      <p class="price">$240 <span>/ month</span></p>
+    </div>
+    <div class="plan">
+      <p class="flag"></p>
+      <h3>Growth</h3>
+      <p class="n">8 clips a month</p>
+      <p class="price">$400 <span>/ month</span></p>
+    </div>
+    <div class="plan rec">
+      <p class="flag">Recommended</p>
+      <h3>Scale</h3>
+      <p class="n">16 clips a month</p>
+      <p class="price">$720 <span>/ month</span></p>
+    </div>
+    <div class="plan">
+      <p class="flag"></p>
+      <h3>Pro</h3>
+      <p class="n">24 clips a month</p>
+      <p class="price">$960 <span>/ month</span></p>
+    </div>
+  </div>
+  <p class="included">Every plan: moments picked by a person, captions, vertical framing, delivery spread through the month or all at once, unlimited revisions. Cancel any month.</p>
+</section>
+
+<section class="ask" id="ask">
+  <p>Want to see one from your show first? Reply to the email you got, or write to <a href="mailto:hello@vocarra.co?subject=A%20clip%20from%20my%20show">hello@vocarra.co</a> with the show's name, and we will cut one clip from a recent episode and send it back. It is yours to post, free.</p>
+</section>
+
+<footer>
+  <span>Vocarra Media</span>
+  <a href="/#refunds">Refunds</a>
+  <a href="/#terms">Terms</a>
+  <a href="/#privacy">Privacy</a>
+  <a href="https://www.instagram.com/vocarra">Instagram</a>
+</footer>
+
+</main>
+</body>
+</html>

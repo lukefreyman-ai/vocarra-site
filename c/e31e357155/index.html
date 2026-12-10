@@ -5,39 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connecting the Dots w/ Farzin Irani - a clip from Vocarra</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#060b18">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+      content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap">
 <style>
-  :root { --black:#000; --bone:#eee8db; --quiet:#96928a; --faint:#4a4741;
-           --font:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; }
+  :root { --bg:#060b18; --ink:#f4f0e6; --muted:#cfccc0; --line:rgba(244,240,230,.28);
+           --spectrum:linear-gradient(90deg,#ff5a4f,#ffb648,#f6ee7a,#68e39a,#58b7ff,#a98bff);
+           --sans:"Inter Tight","Helvetica Neue",Arial,sans-serif; --gutter:clamp(1.25rem,4vw,3.5rem); }
   *,*::before,*::after { box-sizing:border-box; }
-  body { margin:0; min-height:100svh; display:flex; flex-direction:column;
-          align-items:center; justify-content:center; gap:28px; padding:32px 24px;
-          background:var(--black); color:var(--bone); font-family:var(--font); font-weight:300;
+  html { background:var(--bg); }
+  body { margin:0; min-height:100svh; color:var(--ink); font-family:var(--sans); font-weight:300;
           -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
-  video { display:block; width:100%; max-width:360px; aspect-ratio:9/16; background:#000;
-           border:1px solid var(--faint); }
-  h1 { margin:0; font-size:17px; font-weight:400; letter-spacing:.01em; text-align:center; }
-  p { margin:0; font-size:14px; color:var(--quiet); text-align:center; max-width:46ch;
-       line-height:1.55; }
-  .ep { font-size:13px; }
-  .src a { text-decoration:underline; text-underline-offset:3px; }
-  footer { font-size:12px; color:var(--faint); }
+  .world { position:fixed; inset:0; z-index:0; background:var(--bg) url(/assets/world/under-poster.jpg) center/cover no-repeat; }
+  @media (max-width:760px) { .world { background-image:url(/assets/world/under-mobile-poster.jpg); } }
+  .world video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(6,11,24,.68), rgba(6,11,24,.42)); }
+  @media (max-width:860px) { .shade { background:linear-gradient(to bottom, rgba(6,11,24,.72), rgba(6,11,24,.5)); } }
+  .page { position:relative; z-index:1; min-height:100svh; display:flex; flex-direction:column; }
+  .top { display:flex; justify-content:space-between; align-items:center;
+          padding:clamp(.75rem,2vw,1.6rem) var(--gutter) 0; }
+  .word { font-size:.82rem; font-weight:500; letter-spacing:.44em; text-decoration:none; padding:.7rem 0; }
+  .mail { font-size:.78rem; text-decoration:none; padding:.7rem 0; }
+  main { flex:1; width:min(82rem, 100%); margin:0 auto; padding:clamp(1rem,3vh,2.5rem) var(--gutter) 2rem; display:flex; flex-direction:column; justify-content:center; }
+  .hero { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:center; }
+  @media (max-width:760px) { .hero { grid-template-columns:1fr; justify-items:center; text-align:center; } }
+  .clip { display:block; width:100%; max-width:300px; aspect-ratio:9/16; background:#000; border:1px solid var(--line); }
+  h1 { margin:0 0 .3rem; font-size:clamp(2rem,3.4vw,3rem); font-weight:200; line-height:1.05; letter-spacing:-.02em; text-wrap:balance; }
+  .ep { margin:0 0 1rem; color:var(--muted); font-size:clamp(.9rem,1.1vw,1.05rem); line-height:1.45; }
+  .lede { margin:0 0 1.1rem; font-size:1rem; line-height:1.5; max-width:46ch; opacity:.9; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.85rem 1.5rem; }
+  @media (max-width:760px) { .actions { justify-content:center; } }
+  .start, .dl { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; padding:0 1.5rem;
+                 border:1px solid var(--ink); font-size:.72rem; letter-spacing:.14em; text-transform:lowercase;
+                 text-decoration:none; transition:background .2s,color .2s; }
+  .start:hover, .dl:hover { background:var(--ink); color:var(--bg); }
+  .full { font-size:.74rem; text-decoration:underline; text-underline-offset:.35em; }
+  .store { margin-top:clamp(1.5rem,4vh,2.5rem); padding-top:1.25rem; border-top:1px solid var(--line); }
+  @media (max-width:760px) { .store { text-align:center; } }
+  h2 { margin:0; font-size:1.1rem; font-weight:400; letter-spacing:-.01em; line-height:1; }
+  .sub { margin:.35rem 0 1rem; font-size:.92rem; color:var(--muted); }
+  .offer { margin:0 0 1rem; display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap; }
+  @media (max-width:760px) { .offer { justify-content:center; } }
+  .amount { font-size:clamp(1.5rem,2.2vw,1.9rem); font-weight:200; letter-spacing:-.03em; line-height:1; }
+  .note { font-size:.68rem; letter-spacing:.04em; text-transform:lowercase; color:var(--muted); }
+  .buy { margin:0 0 .75rem; }
+  .orreply { margin:0; font-size:.74rem; color:var(--muted); }
+  .plans { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .plan { position:relative; display:flex; flex-direction:column; text-align:center; padding:1.6rem clamp(.75rem,1.5vw,1.25rem) 1.1rem; border-left:1px solid var(--line); }
+  .plan:first-child { border-left:0; }
+  .plan::after { content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--spectrum);
+                  transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.2,.8,.2,1); }
+  .plan:hover::after { transform:scaleX(1); }
+  .badge { position:absolute; top:.3rem; right:.6rem; font-size:.62rem; letter-spacing:.08em; text-transform:lowercase; color:var(--muted); white-space:nowrap; }
+  .plan h3 { margin:0; font-size:clamp(1.1rem,1.4vw,1.3rem); font-weight:300; }
+  .what { flex:1 1 auto; margin:.25rem 0 .7rem; font-size:.84rem; opacity:.85; line-height:1.4; }
+  .price { margin:0 0 .3rem; font-size:clamp(1.5rem,2.2vw,1.9rem); font-weight:200; letter-spacing:-.03em; line-height:1; }
+  .price span { font-size:.68rem; letter-spacing:.04em; color:var(--muted); }
+  .billed { margin:0 0 .8rem; font-size:.62rem; letter-spacing:.05em; text-transform:lowercase; color:var(--muted); }
+  .plan .start { min-height:2.4rem; }
+  .plan .start { display:flex; }
+  .free { margin:.9rem 0 0; font-size:.84rem; line-height:1.5; color:var(--muted); }
+  @media (max-width:860px) { .plans { grid-template-columns:1fr; max-width:none; } .plan { border-left:0; border-top:1px solid var(--line); } .plan:first-child { border-top:0; } }
+  footer { display:flex; flex-wrap:wrap; gap:0 1.5rem; padding:0 var(--gutter) 1.5rem; font-size:.66rem; letter-spacing:.06em; text-transform:lowercase; color:var(--muted); }
+  footer a { text-decoration:none; }
 </style>
 </head>
 <body>
-<h1>Connecting the Dots w/ Farzin Irani</h1>
-<p class="ep">Breaking News: Bond Markets Selloff.  Prices Collapsing. Investors Bailing.  Global Monetary Reset?</p>
-<video controls playsinline preload="metadata"
-         poster="poster.jpg">
-  <source src="clip.mp4" type="video/mp4">
-</video>
-<p>Yours to post. Free, no credit needed.</p>
-<footer>Vocarra</footer>
+<div class="world" aria-hidden="true">
+  <video autoplay muted loop playsinline poster="/assets/world/under-poster.jpg"><source src="/assets/world/under-mobile.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/assets/world/under.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+</div>
+<div class="page">
+<header class="top"><a class="word" href="https://vocarra.co/">VOCARRA</a><a class="mail" href="mailto:hello@vocarra.co">hello@vocarra.co</a></header>
+<main>
+  <section class="hero">
+    <video class="clip" controls playsinline preload="metadata"
+       poster="poster.jpg">
+      <source src="clip.mp4" type="video/mp4">
+    </video>
+    <div>
+      <h1>Connecting the Dots w/ Farzin Irani</h1>
+      <p class="ep">Breaking News: Bond Markets Selloff.  Prices Collapsing. Investors Bailing.  Global Monetary Reset?</p>
+      <p class="lede">Cut from your episode, vertical with captions. Yours to post anywhere, free. No need to credit us.</p>
+      <p class="actions"><a class="dl" href="clip.mp4" download="Connecting-the-Dots-w--Farzin-Irani-clip.mp4">download the mp4</a></p>
+<section class="store">
+        <h2>Want more like this?</h2>
+        <p class="sub">Eight clips a week from your episodes, captions on, delivered every week.</p>
+        <p class="offer"><span class="amount">$500</span> <span class="note">a month, 32 clips, first week free, cancel anytime</span></p>
+        <p class="buy"><a class="start" href="https://buy.stripe.com/9B67sL7NzdME4feeaA6AM0c" rel="noopener">start the first week</a></p>
+        <p class="orreply">Or just reply to the email and I will set it up.</p>
+      </section>
+    </div>
+  </section>
+</main>
+<footer><a href="https://vocarra.co/">&copy; 2026 vocarra media</a><a href="https://www.instagram.com/vocarra">instagram</a></footer>
+</div>
 </body>
 </html>
